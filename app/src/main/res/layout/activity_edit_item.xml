@@ -24,7 +24,7 @@
       app:layout_constraintBottom_toTopOf="@+id/containerInputs"
       app:layout_constraintVertical_bias="0" />
 
-  <!-- Form container -->
+
   <LinearLayout
       android:id="@+id/containerInputs"
       android:layout_width="0dp"
@@ -59,7 +59,7 @@
         android:layout_marginTop="12dp" />
   </LinearLayout>
 
-  <!-- Buttons -->
+
   <LinearLayout
       android:id="@+id/layoutButtons"
       android:layout_width="0dp"

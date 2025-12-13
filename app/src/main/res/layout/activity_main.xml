@@ -9,7 +9,7 @@
     android:padding="24dp"
     tools:context=".MainActivity">
 
-    <!-- Optional logo -->
+
     <ImageView
         android:id="@+id/imgLogo"
         android:layout_width="120dp"
@@ -20,7 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Title -->
+
     <TextView
         android:id="@+id/tvLoginTitle"
         android:layout_width="wrap_content"
@@ -33,7 +33,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Form container -->
+
     <LinearLayout
         android:id="@+id/containerForm"
         android:layout_width="0dp"
@@ -70,7 +70,7 @@
             android:layout_gravity="end" />
     </LinearLayout>
 
-    <!-- Login button -->
+
     <Button
         android:id="@+id/btnLogin"
         android:layout_width="0dp"
@@ -82,7 +82,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Divider -->
+
     <TextView
         android:id="@+id/tvOr"
         android:layout_width="wrap_content"
@@ -94,7 +94,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Register -->
+
     <LinearLayout
         android:id="@+id/layoutRegister"
         android:layout_width="wrap_content"

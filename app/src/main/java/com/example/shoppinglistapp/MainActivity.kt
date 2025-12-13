@@ -8,7 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.shoppinglistapp.R
-// Solo dejamos el import correcto
+
 
 
 class MainActivity : AppCompatActivity() {
