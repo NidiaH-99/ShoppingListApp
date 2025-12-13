@@ -2,18 +2,13 @@ package Controller
 
 import Data.MemoryDataManager
 import Entity.Person
-import Entity.Products
 import android.content.Context
 import com.example.shoppinglistapp.R
+import Entity.Products
 
-class PersonController {
+class PersonController(private val context: Context) {
 
-    private var dataManager: MemoryDataManager = MemoryDataManager
-    private lateinit var context: Context
-
-    constructor(context: Context) {
-        this.context = context
-    }
+    private val dataManager = MemoryDataManager
 
     fun addPerson(person: Person) {
         try {
@@ -40,36 +35,24 @@ class PersonController {
     }
 
     fun getById(id: String): Person {
-        try {
-            val result = dataManager.getById(id)
-            if (result == null || result !is Person) {
-                throw Exception(context.getString(R.string.MsgDataNoFound))
-            }
-            return result as Person
-        } catch (e: Exception) {
-            throw Exception(context.getString(R.string.ErrorMsgGetByld))
+        val result = dataManager.getById(id)
+        if (result == null || result !is Person) {
+            throw Exception(context.getString(R.string.MsgDataNoFound))
         }
+        return result
     }
 
     fun getByFullName(fullName: String): Person {
-        try {
-            val result = dataManager.getByFullName(fullName)
-            if (result == null) {
-                throw Exception(context.getString(R.string.MsgDataNoFound))
-            }
-            return result
-        } catch (e: Exception) {
-            throw Exception(context.getString(R.string.ErrorMsgGetByld))
+        val result = dataManager.getByFullName(fullName)
+        if (result == null || result !is Person) {
+            throw Exception(context.getString(R.string.MsgDataNoFound))
         }
+        return result
     }
 
     fun addProductToPerson(personId: String, product: Products) {
-        try {
-            val person = getById(personId)
-            person.addProduct(product)
-            updatePerson(person)
-        } catch (e: Exception) {
-            throw Exception(context.getString(R.string.ErrorMsgUpdate))
-        }
+        val person = getById(personId)
+        person.addProduct(product)
+        updatePerson(person)
     }
 }
