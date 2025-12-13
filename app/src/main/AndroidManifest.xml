@@ -2,6 +2,25 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ================= PERMISOS DE LA APLICACIÓN ================= -->
+
+    <!-- Declara que la app usa la cámara y que es un requisito. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+
+    <!-- Permiso explícito para usar la cámara. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!--
+      Permiso para leer imágenes de la galería.
+      Necesario para Android 13 (API 33) y superior.
+      En versiones anteriores, el sistema gestiona el acceso sin este permiso explícito.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+
+    <!-- ================= DEFINICIÓN DE LA APLICACIÓN ================= -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,6 +31,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ShoppingListApp"
         tools:targetApi="31">
+
+        <!-- Lista de todas las Activities de la aplicación -->
+        <activity
+            android:name=".CamaraActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MenuActivity"
+            android:exported="false" />
         <activity
             android:name=".AddItemActivity"
             android:exported="false" />
@@ -27,6 +54,8 @@
         <activity
             android:name=".ShoppingListActivity"
             android:exported="false" />
+
+        <!-- Activity principal que se lanza al iniciar la app -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

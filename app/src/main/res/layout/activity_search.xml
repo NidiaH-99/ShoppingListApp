@@ -47,7 +47,6 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Title -->
     <TextView
         android:id="@+id/tvRecentSearches"
         android:layout_width="wrap_content"
@@ -64,5 +63,22 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:paddingBottom="12dp" />
+
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+
+        <Button
+            android:id="@+id/btnBackToMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginBottom="16dp"
+            android:text="Menú" />
+
+    </FrameLayout>
 
 </LinearLayout>

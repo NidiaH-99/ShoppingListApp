@@ -9,7 +9,7 @@
     android:padding="24dp"
     tools:context=".EditItemActivity">
 
-  <!-- Title -->
+
   <TextView
       android:id="@+id/tvEditItemTitle"
       android:layout_width="wrap_content"
