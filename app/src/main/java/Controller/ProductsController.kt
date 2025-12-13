@@ -1,19 +1,14 @@
 package Controller
 
 import Data.MemoryDataManager
-import Entity.Products
+
 import android.content.Context
 import com.example.shoppinglistapp.R
+import Entity.Products
 
-class ProductsController {
+class ProductsController(private val context: Context) {
 
-
-    private var dataManager: MemoryDataManager = MemoryDataManager
-    private lateinit var context: Context
-
-    constructor(context: Context) {
-        this.context = context
-    }
+    private val dataManager = MemoryDataManager
 
     fun addProduct(product: Products) {
         try {
@@ -40,16 +35,10 @@ class ProductsController {
     }
 
     fun getById(id: String): Products {
-        try {
-            val result = dataManager.getById(id)
-            if (result == null || result !is Products) {
-                throw Exception(context.getString(R.string.MsgDataNoFound))
-            }
-            return result as Products
-        } catch (e: Exception) {
-            throw Exception(context.getString(R.string.ErrorMsgGetByld))
+        val result = dataManager.getById(id)
+        if (result == null || result !is Products) {
+            throw Exception(context.getString(R.string.MsgDataNoFound))
         }
+        return result
     }
-
-
 }

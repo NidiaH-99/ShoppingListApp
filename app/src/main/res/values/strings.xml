@@ -1,9 +1,46 @@
 <resources>
     <string name="app_name">ShoppingListApp</string>
-    <string name="ErrorMsgAdd">Error al agregar la informacion</string>
-    <string name="ErrorMsgUpdate">Error al actualizar la informacion</string>
-    <string name="ErrorMsgDelete">Error al eliminar la informacion</string>
-    <string name="ErrorMsgGetAll">Error al obtener lista de datos</string>
-    <string name="ErrorMsgGetByld">Error al obtener un dato especifico</string>
-    <string name="MsgDataNoFound">El dato no fue encontrado</string>
+
+    <!-- Login -->
+    <string name="login_title">Inicia sesion</string>
+    <string name="email">Correo</string>
+    <string name="password">Contraseña</string>
+    <string name="forgot_password">Olvidar contraseña?</string>
+    <string name="btn_login">Inicia sesion</string>
+    <string name="btn_register">Registrarse</string>
+    <string name="login_with_google" translatable="false">Login with Google</string>
+    <string name="login_with_facebook" translatable="false">Login with Facebook</string>
+    <string name="or">o</string>
+
+    <!-- Main Menu -->
+    <string name="main_menu">Menu Principal</string>
+    <string name="shopping_list">Lista de compras</string>
+    <string name="search">Buscar</string>
+    <string name="camera">Camara</string>
+    <string name="gallery">Galeria</string>
+    <string name="record_video">Grabar Video</string>
+    <string name="maps">Maps</string>
+
+    <!-- Shopping List -->
+    <string name="add_item">Agregar artículo</string>
+    <string name="total">Total</string>
+
+    <!-- Dialog add/edit -->
+    <string name="item_name">Nombre del producto</string>
+    <string name="quantity">Cantidad</string>
+    <string name="price">Precio</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Guardar</string>
+
+    <!-- Search -->
+    <string name="recent_searches">Búsquedas recientes</string>
+
+    <!-- Gallery -->
+    <string name="select_image">Seleccionar imagen</string>
+    <string name="ErrorMsgAdd">Error al agregar la información</string>
+    <string name="ErrorMsgUpdate">Error al actualizar la información</string>
+    <string name="ErrorMsgDelete">Error al eliminar la información</string>
+    <string name="ErrorMsgGetAll">Error al obtener la lista de datos</string>
+    <string name="ErrorMsgGetByld">Error al obtener datos específicos.</string>
+    <string name="MsgDataNoFound">No se encontraron los datos.</string>
 </resources>

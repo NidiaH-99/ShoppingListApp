@@ -1,20 +1,80 @@
 package com.example.shoppinglistapp
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+
 
 class AddItemActivity : AppCompatActivity() {
+
+    private lateinit var etItemName: EditText
+    private lateinit var etItemQuantity: EditText
+    private lateinit var etItemPrice: EditText
+    private lateinit var btnSave: Button
+    private lateinit var btnCancel: Button
+
+    private var isEditing = false
+    private var itemPosition = -1
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_add_item)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        etItemName = findViewById(R.id.etItemName)
+        etItemQuantity = findViewById(R.id.etItemQuantity)
+        etItemPrice = findViewById(R.id.etItemPrice)
+        btnSave = findViewById(R.id.btnSave)
+        btnCancel = findViewById(R.id.btnCancel)
+
+
+        if (intent.getBooleanExtra("ITEM_TO_EDIT", false)) {
+            isEditing = true
+            itemPosition = intent.getIntExtra("ITEM_POSITION", -1)
+
+
+            etItemName.setText(intent.getStringExtra("ITEM_NAME"))
+            etItemQuantity.setText(intent.getIntExtra("ITEM_AMOUNT", 0).toString())
+            etItemPrice.setText(intent.getDoubleExtra("ITEM_PRICE", 0.0).toString())
+
+
+            title = "Editar Producto"
         }
+
+        btnSave.setOnClickListener {
+            saveItemAndReturn()
+        }
+
+        btnCancel.setOnClickListener {
+            setResult(Activity.RESULT_CANCELED)
+            finish()
+        }
+    }
+
+    private fun saveItemAndReturn() {
+        val itemName = etItemName.text.toString()
+        val quantityStr = etItemQuantity.text.toString()
+        val priceStr = etItemPrice.text.toString()
+
+        if (itemName.isBlank() || quantityStr.isBlank() || priceStr.isBlank()) {
+            Toast.makeText(this, "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val resultIntent = Intent()
+        resultIntent.putExtra("ITEM_NAME", itemName)
+        resultIntent.putExtra("ITEM_AMOUNT", quantityStr.toIntOrNull() ?: 0)
+        resultIntent.putExtra("ITEM_PRICE", priceStr.toDoubleOrNull() ?: 0.0)
+
+
+        if (isEditing) {
+            resultIntent.putExtra("ITEM_POSITION", itemPosition)
+        }
+
+        setResult(Activity.RESULT_OK, resultIntent)
+        finish()
     }
 }
