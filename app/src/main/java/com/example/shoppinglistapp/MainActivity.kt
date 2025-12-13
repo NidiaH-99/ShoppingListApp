@@ -9,8 +9,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.shoppinglistapp.R
 
-
-
 class MainActivity : AppCompatActivity() {
 
     private lateinit var etEmail: EditText
@@ -48,9 +46,11 @@ class MainActivity : AppCompatActivity() {
         if (isValidCredentials(email, password)) {
             Toast.makeText(this, "¡Inicio de sesión exitoso!", Toast.LENGTH_SHORT).show()
 
-            val intent = Intent(this, ShoppingListActivity::class.java)
-            startActivity(intent)
 
+            val intent = Intent(this, MenuActivity::class.java)
+
+
+            startActivity(intent)
             finish()
         } else {
             Toast.makeText(this, "Credenciales incorrectas", Toast.LENGTH_SHORT).show()
@@ -58,6 +58,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun isValidCredentials(email: String, password: String): Boolean {
+
         return email.isNotEmpty() && password.isNotEmpty()
     }
 }
+
